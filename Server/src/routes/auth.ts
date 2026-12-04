@@ -82,13 +82,13 @@ router.post("/login", async (req, res) => {
         const token = jwt.sign(
             { id: user._id },
             JWT_SECRET,
-            { expiresIn: "1d" }
+            { expiresIn: "365d" }
         );
         res.cookie("token", token, {
             httpOnly: true,
             secure: false, //for development
             sameSite: "lax", //for development
-            maxAge: 24 * 60 * 60 * 1000
+            maxAge: 365 * 24 * 60 * 60 * 1000
         });
 
         res.json({
