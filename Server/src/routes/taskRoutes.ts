@@ -15,6 +15,46 @@ router.post("/add-tasks", authMiddleware,
                 });
             }
 
+            if (dueDate) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const selectedDate = new Date(`${dueDate}T00:00:00`);
+
+                if (isNaN(selectedDate.getTime())) {
+                    return res.status(400).json({
+                        message: "Invalid due date"
+                    })
+                }
+
+                if (selectedDate < today) {
+                    return res.status(400).json({
+                        message: "Due date cannot be in the past"
+                    })
+                }
+            }
+
+
+            if (dueDate && dueTime) {
+                const now = new Date();
+
+                const selectedDateTime = new Date(`${dueDate}T${dueTime}:00`)
+
+                if (isNaN(selectedDateTime.getTime())) {
+                    return res.status(400).json({
+                        message: "Invalid due time"
+                    });
+                }
+                if (selectedDateTime <= now) {
+                    return res.status(400).json({
+                        message: "Due time cannot be in the past"
+                    })
+                }
+
+
+
+            }
+
             const task = await Task.create({
                 userId: req.user!.id,
                 title,
@@ -27,6 +67,7 @@ router.post("/add-tasks", authMiddleware,
                 message: "Task created successfully",
                 task
             });
+
         } catch (err) {
             console.error(err);
             res.status(500).json({
@@ -72,8 +113,8 @@ router.patch("/:id", authMiddleware, async (req, res) => {
                 _id: req.params.id,
                 userId: req.user!.id
             },
-            { completed },
-            { new: true }
+            { completed, completedAt: completed ? new Date() : null },
+            { returnDocument: "after" }
         );
 
         if (!task) {
@@ -85,6 +126,32 @@ router.patch("/:id", authMiddleware, async (req, res) => {
 
     } catch (err) {
         console.error(err);
+        return res.status(500).json({
+            message: "Server error"
+        })
+    }
+});
+
+
+router.delete("/:id", authMiddleware, async (req, res) => {
+    try {
+        const task = await Task.findOneAndDelete({
+            _id: req.params.id,
+            userId: req.user!.id
+        });
+
+        if (!task) {
+            return res.status(404).json({
+                message: "Task not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Task deleted successfully"
+        })
+
+    } catch (err) {
+        console.error(err)
         return res.status(500).json({
             message: "Server error"
         })

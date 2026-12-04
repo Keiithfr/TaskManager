@@ -22,6 +22,7 @@ export interface Task {
     dueDate: string | null;
     dueTime: string | null;
     completed: boolean;
+    completedAt: string | null;
     createdAt: string;
     updatedAt: string;
 

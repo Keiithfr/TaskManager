@@ -9,6 +9,7 @@
 .top {
 
     position: relative;
+    isolation: isolate;
     flex: 1;
 
     height: clamp(280px, 50vh, 360px);
@@ -18,21 +19,44 @@
     justify-content: center;
 
     padding: 2rem;
-
     border-radius: 24px;
-
     overflow: hidden;
+    background: linear-gradient(135deg,
+            #11172e,
+            #202454,
+            #17152f);
+}
 
-    background-image: url("/background.jpg");
-    background-size: cover;
-    background-position: center;
+.top::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
 
+    background: radial-gradient(circle at 30% 40%,
+            rgba(65, 105, 255, 0.45),
+            transparent 40%),
+        radial-gradient(circle at 75% 60%,
+            rgba(155, 75, 255, 0.35),
+            transparent 40%);
+
+    animation: ambientGlow 14s ease-in-out infinite alternate;
+}
+
+@keyframes ambientGlow {
+    from {
+        transform: translate(-4%, -3%)scale(1);
+    }
+
+    to {
+        transform: translate(4%, 3%) scale(1.15);
+    }
 }
 
 .heading {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.55rem;
     position: relative;
     z-index: 1;
 
@@ -40,66 +64,121 @@
 
 .heading h1 {
     margin: 0;
-
-    font-size: 1.8rem;
-    font-weight: bolder;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
     color: #fff;
+    letter-spacing: -0.6px;
+    animation: greetingEnter 0.9s ease-out both;
 }
 
 .heading span {
-    color: #fff;
-    font-size: 1rem;
-    font-weight: bold;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    font-weight: 400;
+    animation: greetingEnter 0.9s ease-out 0.5s both;
+}
+
+@keyframes greetingEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes taskCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .upNext {
     width: clamp(280px, 35%, 380px);
-    padding: 1rem;
+    padding: 1.2rem;
     margin-top: 1rem;
     display: flex;
     flex-direction: column;
+    gap: 0.85rem;
     position: relative;
     z-index: 1;
-    background: white;
-    border-radius: 16px;
+    background: #f8f9fc;
+    border: 1px solid #eaebf2;
+    border-radius: 18px;
     box-sizing: border-box;
     flex-shrink: 1;
+
+}
+
+.upNext h3 {
+
+    font-size: 0.95rem;
+    font-weight: 650;
+    margin: 0 0 0.2rem;
+    color: #20212b;
 
 }
 
 .nextTask {
     display: flex;
     flex-direction: column;
-    gap: 0.1rem;
+    gap: 0.45rem;
     align-items: flex-start;
-    padding: .3rem;
+    padding: 0.65rem 1rem;
+    background: #fff;
+    border: 1px solid #ececf2;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: taskCardEnter 0.8s ease-out both;
+}
 
+.nextTask:nth-of-type(2) {
+    animation-delay: 0.15s;
+}
+
+.nextTask:nth-of-type(3) {
+    animation-delay: 0.3s;
+}
+
+.nextTask:hover {
+
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(30, 30, 60, 0.08);
+    cursor: pointer;
+}
+
+.nextTask:hover {
+    transform: translateY(-2px);
+    box-shadow: rgba(30, 30, 60, 0.06);
 }
 
 .nextTask p {
     margin: 0;
     padding: 0;
-    text-indent: 0;
-
-    font-size: 0.8rem;
-    font-weight: 500;
-    line-height: 1.3;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #292a38;
 }
 
 .nextTask span {
-    font-size: 0.7rem;
-    color: #888;
+    font-size: 0.72rem;
+    color: #77798b;
     margin: 0;
+    font-weight: 500;
 
 }
 
-.upNext h3 {
 
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin: 0;
-
-}
 
 @media (max-width: 768px) {
 
@@ -186,20 +265,31 @@
     width: 38px;
     height: 38px;
     display: flex;
+    position: relative;
     align-items: center;
     justify-content: center;
     border-radius: 10px;
     border: 1px solid gray;
+    color: #777;
     padding: 0;
     cursor: pointer;
     background: transparent;
     box-sizing: border-box;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .iconDiv:hover {
-    background: #f5f6f8;
-    border-color: #ccc;
+    background: #f0f0ff;
+    border-color: #232af7;
+}
+
+.iconDiv input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
 }
 
 .icon {
@@ -227,8 +317,7 @@
 }
 
 .custom:hover {
-    background: #f3f4f6;
-    color: #222;
+    color: #232af7;
 }
 
 
@@ -328,7 +417,30 @@
     color: #999;
     font-size: 17px;
     cursor: pointer;
-    transition: color 0.2s ease, transform 0.2s ease;
+    transition: background 0.25s ease,
+        color 0.2s ease, transform 0.2s ease;
+}
+
+.completeButton:active {
+    transform: scale(0.85);
+}
+
+.completeButton.completed {
+    animation: checkboxPop 0.3s ease;
+}
+
+@keyframes checkboxPop {
+    0% {
+        transform: scale(0.8);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 .completeButton:hover {
@@ -343,4 +455,242 @@
 .completedTitle {
     text-decoration: line-through;
     color: #999;
+    animation: titleComplete 0.35s ease forwards;
+}
+
+@keyframes titleComplete {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.65;
+    }
+}
+
+.selectedDate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 6px 10px;
+    margin-top: 2px;
+    border-radius: 6px;
+    background: #f0f0ff;
+    color: #232af7;
+    font-size: 13px;
+}
+
+.selectedDate button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 0 2px;
+    width: fit-content;
+    margin-left: 10px;
+}
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.confirmationModal {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    animation: modalAppear 0.2s ease-out;
+}
+
+.confirmationModal h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #222;
+    margin: 0 0 12px;
+}
+
+.confirmationModal p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #777;
+    margin: 0 0 24px;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modalActions button {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.modalActions button:first-child {
+    background: #f1f1f1;
+    color: #555;
+}
+
+.modalActions button:first-child:hover {
+    background: #e5e5e5;
+}
+
+.modalActions button:last-child {
+    background: #dc4545;
+    color: #fff;
+}
+
+.modalActions button:last-child:hover {
+    background: #c93636;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.deleteTaskButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #999;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.deleteTaskButton:hover {
+    background: #fff0f0;
+    color: #dc4545;
+}
+
+.deleteTaskButton:active {
+    transform: scale(0.95);
+}
+
+.deleteTaskButton:focus-visible {
+    outline: 2px solid #dc4545;
+    outline-offset: 2px;
+}
+
+.modalActions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.messageDiv {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px;
+    margin: 6px 0;
+    background: #edfaf2;
+    border: 1px solid #c8efd6;
+    border-radius: 9px;
+    color: #247a46;
+    animation: messageAppear 0.25s ease;
+    z-index: 1000;
+    position: absolute;
+    align-self: center;
+    justify-self: center;
+}
+
+.messageDiv p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.taskDueInfo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f0f0ff;
+    color: #5555c9;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.taskDueInfoCompleted {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f0f0ff;
+    color: #999;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: line-through;
+}
+
+.overdueBadge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #fff0f0;
+    color: #d93636;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.noUpcomingTasks {
+    color: #888;
+    font-size: 13px;
+    margin: 12px 0;
 }
