@@ -1,50 +1,67 @@
 .navbar {
-    display: flex;
-    flex: 0 1 auto;
-    align-items: center;
-    justify-content: space-between;
 
-    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: center;
+
     box-sizing: border-box;
     position: fixed;
     width: 100%;
-    min-height: 72px;
+    height: 72px;
     top: 0;
-    z-index: 1000;
+    z-index: 100;
     height: var(--navbar-height);
-    /* background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px); */
+    background: #fff;
+    padding: 1rem 2rem;
+
+    border-bottom: 1px solid #eeeef2;
 
 
 }
 
 
-.actionsdiv{
+.actionsdiv {
     flex: 1;
 }
 
 .logodiv {
+    width: 200px;
+    height: 72px;
     display: flex;
     justify-content: flex-start;
-    gap: var(--space-sm);
+    gap: 0.65rem;
     align-items: center;
     flex-shrink: 0;
+    padding: 0 1rem;
+    box-sizing: border-box;
 
+
+}
+
+.logoBtn {
+    padding: 0;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
 }
 
 .logodiv span {
     color: var(--dark-txt);
-    font-size: var(--text-lg);
-
-    font-weight: var(--weight-bold);
+    font-size: 1.8rem;
+    color: #171827;
+    font-weight: 750;
+    letter-spacing: -0.7px;
 
 }
 
 .logo {
     color: var(--dark-txt);
-    font-size: var(--text-lg);
-    font-weight: var(--weight-bold);
+    font-size: 1.6rem;
+    font-weight: 750;
+    color: #3439d9;
+
 }
 
 .actionsdiv {
@@ -136,6 +153,7 @@ p {
     .logodiv {
         flex-shrink: 0;
         gap: 0.3rem;
+        padding: 1rem;
     }
 
     .logodiv span {
@@ -175,14 +193,19 @@ p {
     .menuButton {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
-
-        background: transparent;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
         border: none;
-        color: var(--dark-txt);
+        border-radius: 10px;
 
-        font-size: 1.5rem;
+        background: #f5f6fa;
+        border: none;
+        color: #34364a;
+
+        font-size: 1.25rem;
         cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
     }
 
 
@@ -217,23 +240,14 @@ p {
 }
 
 .navbarSection {
-    margin-left: auto;
-    flex: 0 1 auto;
-    min-width: 0;
-
-   
-
     display: flex;
     align-items: center;
-
+    justify-content: flex-end;
+    gap: 1.2rem;
 
     height: 72px;
-    width: auto;
+    min-width: 0;
     padding: 0 2rem;
-
-    background: #ffffff;
-    border-bottom: 1px solid #e8e8e8;
-    border-radius: 26px;
 
     box-sizing: border-box;
 
@@ -245,33 +259,40 @@ p {
     min-width: 0;
     display: flex;
     align-items: center;
-    
+
+
 }
 
 
 
 .searchTaskWrapper {
+    display: flex;
+    align-items: center;
     position: relative;
-    width: 280px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 420px;
 
 }
 
 .searchTaskWrapper input {
     width: 100%;
-    padding: 0.75rem 0.75rem 0.75rem 2rem;
-    border: none;
-    border-radius: 16px;
+    height: 44px;
+    box-sizing: border-box;
+    padding: 0 0.75rem 0;
+    padding-left: 2rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
 
     background: #f5f6f8;
-
     color: #222;
     font-size: 0.9rem;
     font-family: inherit;
+    line-height: normal;
 
     outline: none;
 
-    transition: background 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .searchTaskWrapper input::placeholder {
@@ -292,6 +313,8 @@ p {
     pointer-events: none;
     font-size: 1.25rem;
     color: #8b8b8b;
+    pointer-events: none;
+    display: block;
 }
 
 .notificationDiv {
@@ -307,19 +330,20 @@ p {
     border-radius: 50%;
 
     cursor: pointer;
+    background: #f5f6fa;
 
     transition: background 0.2s ease;
     flex-shrink: 0;
-    
+
 }
 
 .notificationDiv:hover {
-    background: #f3f4f6;
+    background: #e9ebf5;
 }
 
 .notificationIcon {
     font-size: 1.35rem;
-    color: #555;
+    color: #34364a;
 }
 
 
@@ -328,16 +352,16 @@ p {
 @media (max-width: 768px) {
     .navbarSection {
         width: auto;
-        height: 64px;
+        min-height: 64px;
         margin-left: auto;
 
 
 
 
-        gap: 0.1rem;
+        gap: 0.75rem;
 
 
-        padding: 0;
+        padding: 0 1rem;
         background: transparent;
         border: none;
         border-radius: 0;
@@ -409,4 +433,3 @@ p {
     }
 
 }
-

@@ -8,6 +8,7 @@ import { GoClock } from "react-icons/go";
 import { FaRegSquare, FaTrash } from "react-icons/fa";
 import type { Task } from "../../types/auth";
 import { useState, useEffect, useRef } from "react";
+import { useSearch } from "../../context/SearchContext";
 
 
 
@@ -29,6 +30,7 @@ const DashboardHome = () => {
     const [isDeleting, setIsDeleting] = useState(false);
     const [message, setMessage] = useState("");
     const [now, setNow] = useState(new Date());
+    const { searchTerm } = useSearch();
 
 
     const getDateString = (date: Date) => {
@@ -340,6 +342,9 @@ const DashboardHome = () => {
 
     });
 
+    const filteredTasks = sortedTasks.filter((task) =>
+        task.title.toLowerCase().includes(searchTerm.trim().toLowerCase()))
+
     const formatTaskDate = (date: string) => {
         return new Date(`${date.slice(0, 10)}T00:00:00`).toLocaleDateString("en-Us", {
             weekday: "short",
@@ -537,9 +542,15 @@ const DashboardHome = () => {
                     {tasks.length === 0 && <p>No tasks yet. Add one above!</p>}
                     <h2>Task List</h2>
 
+                    {searchTerm.trim() && filteredTasks.length === 0 && tasks.length > 0 && (
+                        <p className={styles.noSearchResults}>
+                            No tasks found marching "{searchTerm}"
+                        </p>
+                    )}
+
                     <ul>
                         <AnimatePresence mode="popLayout">
-                            {sortedTasks.map((task) => (
+                            {filteredTasks.map((task) => (
                                 <motion.li key={task._id}
                                     layout
                                     initial={{ opacity: 0, y: 15 }}

@@ -694,3 +694,11 @@
     font-size: 13px;
     margin: 12px 0;
 }
+
+
+.noSearchResults {
+    color: #888;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1.5rem 0;
+}

@@ -1,12 +1,11 @@
 .sidebarSection {
-    /* width: 240px;
-    min-width: 240px; */
-    height: calc(100vh - var(--navbar-height));
 
+    height: calc(100vh-var(--navbar-height));
+    width: 150px;
     display: flex;
     flex-direction: column;
 
-    padding: 1.5rem 1rem;
+    padding: 1rem 0rem;
 
     box-sizing: border-box;
 }
@@ -30,8 +29,7 @@
 }
 
 .sidebarMiddle,
-.sidebarBottom,
-.logoutMain {
+.sidebarBottom {
     flex: 1;
 }
 
@@ -93,7 +91,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 0.75;
     margin-bottom: 0.5rem;
 }
 
@@ -156,7 +153,8 @@
     }
 
     .logoutMain {
-        margin-top: .5rem;
+        flex: 0 0 auto;
+        margin-top: auto;
     }
 
 }

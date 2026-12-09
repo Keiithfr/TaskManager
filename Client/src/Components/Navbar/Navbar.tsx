@@ -8,7 +8,8 @@ import { FiMenu, FiX } from "react-icons/fi";
 import { CiSearch } from "react-icons/ci";
 import { IoIosNotifications } from "react-icons/io";
 import { useSidebar } from "../../context/SidebarContext";
-import Pfp from "../pfp/pfp";
+import { useSearch } from "../../context/SearchContext";
+
 
 
 const Navbar = () => {
@@ -18,7 +19,7 @@ const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const { toggleSidebar, sidebarOpen } = useSidebar();
 
-    const [searchTerm, setSearchTerm] = useState("");
+    const { searchTerm, setSearchTerm } = useSearch();
 
     const handleMenuLinkClick = () => {
         setMenuOpen(false);
@@ -46,8 +47,9 @@ const Navbar = () => {
     return (
         <nav className={styles.navbar}>
             <div className={styles.logodiv}>
-                <FaTasks className={styles.logo} onClick={handleLogo} />
-                <span>loscar</span>
+                <button className={styles.logoBtn} onClick={handleLogo}><FaTasks className={styles.logo} />
+                    <span>loscar</span>
+                </button>
             </div>
 
             {
@@ -78,7 +80,7 @@ const Navbar = () => {
                             <div className={styles.notificationDiv}>
                                 <IoIosNotifications className={styles.notificationIcon} />
                             </div>
-                            <Pfp />
+
 
 
                         </section>
