@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './focustimer.module.css'
 import { GrSubtract } from "react-icons/gr";
 import { GrAdd } from "react-icons/gr";
@@ -17,24 +17,31 @@ const FocusTimer = () => {
 
     const [remainingSeconds, setRemainingSeconds] = useState(DEFAULT_TIME);
     const [isRunning, setIsRunning] = useState(false);
-
     const [isComplete, setIsComplete] = useState(false);
+    const deadlineRef = useRef<number | null>(null);
 
     useEffect(() => {
         if (!isRunning) return;
 
-        const interval = setInterval(() => {
-            setRemainingSeconds((prev) => {
-                if (prev <= 1) {
-                    setIsRunning(false);
-                    setIsComplete(true);
-                    return 0;
-                }
+        const updateRemainingTime = () => {
+            if (deadlineRef.current === null) return;
 
-                return prev - 1
+            const secondsLeft = Math.max(
+                0,
+                Math.ceil((deadlineRef.current - Date.now()) / 1000)
+            );
+            setRemainingSeconds(secondsLeft);
 
-            });
-        }, 1000)
+            if (secondsLeft === 0) {
+                deadlineRef.current = null;
+                setIsRunning(false);
+                setIsComplete(true);
+            }
+        };
+
+        updateRemainingTime();
+        // Derive time from a deadline so delayed browser intervals don't lose time.
+        const interval = setInterval(updateRemainingTime, 250);
 
         return () => clearInterval(interval)
     }, [isRunning]);
@@ -58,11 +65,25 @@ const FocusTimer = () => {
     const toggleTimer = () => {
         if (remainingSeconds === 0) return;
 
-        setIsComplete(false);
-        setIsRunning((prev) => !prev);
+        //pause timer
+        if (isRunning) {
+            const secondsLeft = deadlineRef.current === null
+                ? remainingSeconds
+                : Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000));
+            deadlineRef.current = null;
+            setRemainingSeconds(secondsLeft);
+            setIsRunning(false);
+            if (secondsLeft === 0) setIsComplete(true);
+            //start timer
+        } else {
+            setIsComplete(false);
+            deadlineRef.current = Date.now() + remainingSeconds * 1000;
+            setIsRunning(true);
+        }
     };
 
     const resetTimer = () => {
+        deadlineRef.current = null;
         setIsRunning(false);
         setIsComplete(false);
         setRemainingSeconds(DEFAULT_TIME);
@@ -101,7 +122,7 @@ const FocusTimer = () => {
                     <button className={styles.start}
                         onClick={toggleTimer}
                         disabled={isComplete}>
-                        <span>{isRunning ? 'Pause' :isComplete? 'Done': 'Start'}</span>
+                        <span>{isRunning ? 'Pause' : isComplete ? 'Done' : 'Start'}</span>
                         <div className={styles.playDiv}>
 
                             {isRunning ? (
