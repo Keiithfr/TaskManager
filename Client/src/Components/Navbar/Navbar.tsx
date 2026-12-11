@@ -9,6 +9,7 @@ import { CiSearch } from "react-icons/ci";
 import { IoIosNotifications } from "react-icons/io";
 import { useSidebar } from "../../context/SidebarContext";
 import { useSearch } from "../../context/SearchContext";
+import Pfp from "../pfp/pfp";
 
 
 
@@ -80,6 +81,7 @@ const Navbar = () => {
                             <div className={styles.notificationDiv}>
                                 <IoIosNotifications className={styles.notificationIcon} />
                             </div>
+                            <Pfp />
 
 
 
